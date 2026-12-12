@@ -1,0 +1,15 @@
+// Cloudflare Workers deploy for the static Nuxt site in frontend/.
+// Workers Builds runs `npx wrangler deploy` at the repo root: wrangler runs the
+// build below first, then uploads frontend/.output/public as static assets.
+{
+  "name": "sakina",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm ci --prefix frontend && npm run generate --prefix frontend"
+  },
+  "assets": {
+    "directory": "./frontend/.output/public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
