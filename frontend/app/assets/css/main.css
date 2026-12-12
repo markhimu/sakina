@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@source "../../";
+
+@theme {
+  --font-head: "Outfit", "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Sakina brand guideline: Deep Teal, Fresh Green, Soft Lime, Slate Gray, Pale Aqua, Forest Green */
+  --color-teal: #038161;
+  --color-teal-deep: #026048;
+  --color-teal-night: #013d2f;
+  --color-green: #57bb6f;
+  --color-lime: #99ce8a;
+  --color-slate: #6a8b88;
+  --color-aqua: #e5eef3;
+  --color-mint: #edf6f0;
+  --color-ink: #30403e;
+  --color-body: #4d5f5c;
+  --color-line: #d9e6e2;
+  --color-sun: #f2b84b;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-site: 1260px;
+}
+
+@layer base {
+  html, body { overflow-x: clip; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 110px;
+  }
+  body {
+    @apply bg-white font-sans text-[17px] leading-[1.75] text-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-head font-bold text-ink;
+    /* Bangla conjuncts and vowel signs need more air than Latin */
+    line-height: 1.32;
+  }
+  ::selection { background: var(--color-teal); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 6px; }
+}
+
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-7 py-3.5 font-head text-[17px] font-semibold leading-none transition-[background,color,box-shadow,transform] duration-300;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8; }
+  .h-display { @apply text-[40px] sm:text-[56px] lg:text-[72px]; }
+  .h-section { @apply text-[32px] sm:text-[42px] lg:text-[50px]; }
+  .lead { @apply text-[18px] leading-[1.8] text-body sm:text-[19px]; }
+
+  .btn-teal { @apply btn bg-teal text-white shadow-[0_14px_30px_-12px_rgba(3,129,97,.75)] hover:bg-teal-deep; }
+  .btn-green { @apply btn bg-green text-white shadow-[0_14px_30px_-12px_rgba(87,187,111,.8)] hover:bg-[#46a95e]; }
+  .btn-white { @apply btn bg-white text-teal hover:bg-mint; }
+  .btn-line { @apply btn border-2 border-teal/25 text-teal hover:border-teal hover:bg-teal hover:text-white; }
+  .btn-line-light { @apply btn border-2 border-white/40 text-white hover:border-white hover:bg-white hover:text-teal; }
+
+  .link-arrow { @apply inline-flex items-center gap-2 font-head font-semibold text-teal transition-[gap,color] duration-300 hover:gap-3.5 hover:text-teal-deep; }
+
+  .field { @apply w-full rounded-2xl border border-line bg-white px-4.5 py-3.5 text-[16px] text-ink outline-none transition placeholder:text-[#93a7a3] focus:border-teal focus:ring-4 focus:ring-teal/10; }
+  .label { @apply mb-1.5 block text-[14px] font-medium text-ink; }
+
+  /* mihrab arch frame: the signature image shape */
+  .arch { border-radius: 999px 999px 28px 28px; overflow: hidden; }
+  .arch-sm { border-radius: 999px 999px 18px 18px; overflow: hidden; }
+
+  /* eight-point star lattice, the quiet Islamic pattern behind teal bands */
+  .pattern-stars {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .pattern-stars-teal {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23038161' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+/* reveal: hidden only when JS is running */
+.js [data-reveal=""] { opacity: 0; transform: translateY(36px); }
+.js [data-reveal="clip"] { clip-path: inset(100% 0 0 0); }
+.js [data-reveal="scale"] { opacity: 0; transform: scale(.92); }
+.js [data-split] { visibility: hidden; }
+.split-line { padding-bottom: 0.14em; margin-bottom: -0.06em; }
+
+/* light sweep across solid buttons on hover */
+.btn-teal::after, .btn-green::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.4), transparent);
+  transform: skewX(-20deg);
+  transition: left .8s var(--ease-out-soft);
+  pointer-events: none;
+}
+.btn-teal:hover::after, .btn-green:hover::after { left: 125%; }
+
+@keyframes pulse-ring { 0% { transform: scale(.9); opacity: .6; } 100% { transform: scale(1.7); opacity: 0; } }
+.pulse-ring::before, .pulse-ring::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pulse-ring 2.4s cubic-bezier(.2,.6,.4,1) infinite;
+  z-index: -1;
+}
+.pulse-ring::after { animation-delay: 1.2s; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.bob { animation: bob 5s ease-in-out infinite; }
+.bob-slow { animation: bob 7s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 28s linear infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .bob-slow, .spin-slow, .pulse-ring::before, .pulse-ring::after { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* home hero pieces wait for the intro timeline */
+.js [data-h] { opacity: 0; }
