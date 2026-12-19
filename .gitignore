@@ -19,3 +19,6 @@ Thumbs.db
 # (the brand guideline PDF is 202 MB, over GitHub's 100 MB file limit)
 *.pdf
 *.zip
+
+# client revision pack (inputs already copied into frontend/raw/branches); the extracted Lipighor TTFs must not be redistributed
+revision/

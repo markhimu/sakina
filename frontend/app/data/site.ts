@@ -1,22 +1,26 @@
-// All site copy lives here: one language, Bangla with English terms mixed in (the way Bangladeshi parents
-// actually talk about it: "Device", "Follow-up", "Aftercare"). Numbers use English digits.
-// Sources: the client's requirements PDF, brand guideline (business card), and sakinahealthcenter.com (Dec 2026).
-// Lines marked CONFIRM are open questions for the client; see README.md.
+// Core site content in Bangla (bn) and English (en).
+// Sources: client revision brief (revision/readme.txt, Dec 2026), call-centre FAQ deck (revision/Ekhan theke FAQ niben only.pdf),
+// brand guideline, requirements PDF. Lines marked CONFIRM are open questions for the client (see README.md).
+import type { L } from '~/composables/useLang'
 
 export const site = {
-  name: 'Sakina Health Center',
-  nameBn: 'সাকিনা হেলথ সেন্টার',
-  tagline: 'বাংলাদেশের প্রথম শুধুমাত্র খৎনা সেবা প্রতিষ্ঠান',
-  // Hotline printed on every reel and on the current site; also the WhatsApp number.
-  phone: '01973-932390',
-  phoneHref: 'tel:+8801973932390',
-  // From the business card in the brand guideline.
-  hotline: '09639-939390',
+  name: { bn: 'সাকিনা হেলথ সেন্টার', en: 'Sakina Health Center' } as L,
+  tagline: { bn: 'বাংলাদেশের প্রথম শুধুমাত্র খৎনা নিয়ে কাজ করা বিশেষায়িত প্রতিষ্ঠান', en: 'Bangladesh’s first clinic dedicated only to circumcision' } as L,
+  slogan: { bn: 'খৎনা মানেই সাকিনা।', en: 'Circumcision means Sakina.' } as L,
+  // IP hotline: the client asked for it to be visible in key places.
+  hotline: '09639939390',
+  hotlineDisplay: '09639-939390',
   hotlineHref: 'tel:+8809639939390',
+  mobile: '01973932393',
+  mobileDisplay: '01973-932393',
+  mobileHref: 'tel:+8801973932393',
+  whatsappNumber: '8801973932390',
+  whatsappDisplay: '01973-932390',
   whatsapp: 'https://wa.me/8801973932390',
-  // Business card: info@…  Current site: sakinahealthcenter@gmail.com. CONFIRM which to show.
-  email: 'info@sakinahealthcenter.com',
+  email: 'info@sakinahealthcenter.com', // CONFIRM: business card; old site showed sakinahealthcenter@gmail.com
   founded: 2020,
+  hours: { bn: 'প্রতিদিন সকাল ১১টা – সন্ধ্যা ৭টা', en: 'Daily, 11 am – 7 pm' } as L,
+  hoursNote: { bn: 'জানুয়ারি পর্যন্ত কোনো সাপ্তাহিক বন্ধ নেই', en: 'No weekly holiday until January' } as L,
   social: {
     facebook: 'https://www.facebook.com/sakinahealthcenter/',
     instagram: 'https://www.instagram.com/sakinahealthcenter/',
@@ -25,303 +29,212 @@ export const site = {
   },
 }
 
-export const nav = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/services', label: 'Methods', mega: true },
-  { to: '/doctors', label: 'Doctors' },
-  { to: '/branches', label: 'Branches' },
-  { to: '/videos', label: 'Videos' },
-  { to: '/blog', label: 'Blog' },
-  { to: '/contact', label: 'Contact' },
-]
-
-export const moreNav = [
-  { to: '/why-sakina', label: 'Why Sakina' },
-  { to: '/reviews', label: 'Parents’ Voices' },
-  { to: '/free-consultation', label: 'Free Consultation' },
-  { to: '/book', label: 'Book Appointment' },
+// Menu as listed by the client: Home, About Us, Our Services, Why Choose Sakina, Doctors & Experts, Our Branches,
+// Patient Reviews, Gallery, Blog & Child Care Tips, Contact Us, Free Consultation, Book Appointment, বাংলা | English.
+export type NavItem = { to: string; label: L; children?: { to: string; label: L; note?: L }[] }
+export const nav: NavItem[] = [
+  { to: '/', label: { bn: 'হোম', en: 'Home' } },
+  {
+    to: '/about', label: { bn: 'আমাদের সম্পর্কে', en: 'About Us' },
+    children: [
+      { to: '/about', label: { bn: 'আমাদের সম্পর্কে', en: 'About Us' }, note: { bn: 'আমাদের পথচলা ও দর্শন', en: 'Our journey and philosophy' } },
+      { to: '/why-sakina', label: { bn: 'কেন সাকিনা', en: 'Why Choose Sakina' }, note: { bn: 'আমাদের পাঁচটি ভিত্তি', en: 'Our five foundations' } },
+    ],
+  },
+  { to: '/services', label: { bn: 'আমাদের সেবা', en: 'Our Services' } },
+  { to: '/doctors', label: { bn: 'ডাক্তার ও বিশেষজ্ঞ', en: 'Doctors & Experts' } },
+  { to: '/branches', label: { bn: 'আমাদের শাখা', en: 'Our Branches' } },
+  {
+    to: '/reviews', label: { bn: 'অভিভাবকদের মতামত', en: 'Patient Reviews' },
+    children: [
+      { to: '/reviews', label: { bn: 'অভিভাবকদের মতামত', en: 'Patient Reviews' }, note: { bn: 'ভিডিও ও রিভিউ', en: 'Videos and reviews' } },
+      { to: '/gallery', label: { bn: 'গ্যালারি', en: 'Gallery' }, note: { bn: 'ভিডিও ও শাখার ছবি', en: 'Videos and branch photos' } },
+    ],
+  },
+  { to: '/blog', label: { bn: 'ব্লগ ও শিশু যত্ন', en: 'Blog & Child Care' } },
+  { to: '/contact', label: { bn: 'যোগাযোগ', en: 'Contact Us' } },
 ]
 
 export const stats = {
-  total: 7000,
-  years: 6,
+  circumcisions: 10000, // client correction: 10,000+ (not 7,000+)
+  since: 2020,
   branches: 3,
-  // About page: newborn–4 yrs 3,500 · 4–7 yrs 2,500 · above 7 yrs 1,000+
-  split: [
-    { n: 3500, label: 'নবজাতক থেকে 4 বছর', color: 'bg-teal' },
-    { n: 2500, label: '4 থেকে 7 বছর', color: 'bg-green' },
-    { n: 1000, label: '7 বছরের বেশি', color: 'bg-lime' },
-  ],
+  videos: 1000, // FAQ deck: 1000+ real parents' own videos
 }
 
-export type Method = {
+export type Branch = {
   slug: string
-  name: string
-  tagline: string
-  short: string
-  image: string
-  time: string
-  recovery: string
-  bestFor: string
-  points: string[]
-  body: string[]
-  steps: string[]
+  name: L
+  short: L
+  address: L
+  landmarks: L[]
+  floor?: L
+  mapUrl: string
+  mapQuery: string
+  photos: string[]
+  cover: string
+  isNew?: boolean
 }
 
-export const methods: Method[] = [
-  {
-    slug: 'alisklamp',
-    name: 'AlisKlamp Method',
-    tagline: 'Safe. Simple. Effective.',
-    short: 'আমাদের সবচেয়ে বেশি ব্যবহৃত Method। খৎনার পরপরই বাবু প্যান্ট পরে হাঁটতে ও গোসল করতে পারে।',
-    image: 'father-baby',
-    time: 'সর্বোচ্চ 15 মিনিট',
-    recovery: '3 দিনে Device খোলা',
-    bestFor: 'নবজাতক থেকে সব বয়সের শিশু',
-    points: [
-      'Bed Rest-এর দরকার নেই',
-      'সেলাই ও ব্যান্ডেজ লাগে না',
-      'Device খোলা মাত্র 10 সেকেন্ডের কাজ',
-    ],
-    body: [
-      'প্রথমে Spray ও Local Anaesthesia দিয়ে জায়গাটি অবশ করা হয়। এরপর বাবুর মাপ অনুযায়ী একটি Device বসিয়ে অতিরিক্ত চামড়া কেটে ফেলা হয়। পুরো Procedure শেষ হতে সর্বোচ্চ 15 মিনিট লাগে।',
-      'খৎনার পরপরই বাবু প্যান্ট পরতে, হাঁটতে ও গোসল করতে পারে। সাধারণত 3 দিন পর Device খুলে ফেলা হয়, যা মাত্র 10 সেকেন্ডের একটি কাজ।',
-    ],
-    steps: [
-      'Spray ও Local Anaesthesia',
-      'মাপমতো Device বসানো',
-      'অতিরিক্ত চামড়া অপসারণ',
-      '3য় দিনে Device খোলা',
-    ],
-  },
-  {
-    slug: 'zsr',
-    name: 'ZSR Stapler Method',
-    tagline: 'Modern. Bloodless. Quick.',
-    short: 'বিশেষ Stapler Device এক ধাপেই কাটে ও Seal করে। রক্তপাতহীন, সেলাই নেই, দাগ থাকে না বললেই চলে।',
-    image: 'boy-portrait',
-    time: 'মাত্র 5–10 মিনিট',
-    recovery: '1–2 দিনে স্বাভাবিক চলাফেরা',
-    bestFor: 'বড় শিশু ও কিশোর',
-    points: [
-      'Bloodless Procedure',
-      'সেলাইয়ের প্রয়োজন নেই',
-      'দাগ প্রায় থাকে না',
-    ],
-    body: [
-      'ZSR একটি আধুনিক Stapler Device, যা একই সাথে চামড়া কাটে এবং Seal করে দেয়। তাই আলাদা করে সেলাই করতে হয় না এবং রক্তপাত হয় না বললেই চলে।',
-      'পুরো Procedure মাত্র 5–10 মিনিটে শেষ হয়। বেশিরভাগ শিশু 1–2 দিনের মধ্যেই স্বাভাবিক চলাফেরায় ফিরে যায়।',
-    ],
-    steps: [
-      'Local Anaesthesia',
-      'Stapler Device স্থাপন',
-      'এক ধাপে কাটা ও Seal',
-      'Follow-up ও Aftercare Guidance',
-    ],
-  },
-  {
-    slug: 'stapler',
-    name: 'Anastomat Stapler Method',
-    tagline: 'Precise. Comfortable. For Adults.',
-    short: 'বিশেষ করে বড়দের জন্য উপযোগী। রক্তপাতহীন এবং প্রচলিত পদ্ধতির চেয়ে দ্রুত সেরে ওঠে।',
-    image: 'boy-teen',
-    time: '15–20 মিনিট',
-    recovery: 'প্রচলিত পদ্ধতির চেয়ে দ্রুত',
-    bestFor: 'কিশোর ও প্রাপ্তবয়স্ক',
-    points: [
-      'প্রাপ্তবয়স্কদের জন্য উপযোগী',
-      'Bloodless Procedure',
-      'দ্রুত আরোগ্য',
-    ],
-    body: [
-      'Anastomat Stapler Method বিশেষভাবে বড়দের জন্য তৈরি। এতে 15–20 মিনিট সময় লাগে এবং Procedure-টি রক্তপাতহীন।',
-      'প্রচলিত Surgical পদ্ধতির তুলনায় ক্ষত দ্রুত শুকায়, তাই কর্মজীবী ও শিক্ষার্থীরা কম সময়ে স্বাভাবিক জীবনে ফিরতে পারেন।',
-    ],
-    steps: [
-      'Consultation ও Health Check',
-      'Local Anaesthesia',
-      'Anastomat Stapling',
-      'Follow-up',
-    ],
-  },
-]
-
-export const ageGuide = [
-  { age: '7 দিন', title: 'Islamic Sunnah', text: 'হাদিস অনুযায়ী জন্মের সপ্তম দিনে খৎনা করা সুন্নাহ।', image: 'newborn' },
-  { age: '1–3 মাস', title: 'Medically Ideal', text: 'এই বয়সে ব্যথা কম হয় এবং ক্ষত দ্রুত শুকায়।', image: 'mother-baby-smile', position: 'center 22%' },
-  { age: '5–7 বছর', title: 'বাংলাদেশে প্রচলিত', text: 'অনেক পরিবার স্কুল শুরুর আগে এই বয়সে খৎনা করান।', image: 'boy-bike' },
-  { age: 'বালেগের আগে', title: 'Islamic Condition', text: 'বালেগ হওয়ার আগেই খৎনা সম্পন্ন করা জরুরি।', image: 'boy-portrait' },
-]
-
-// Post-procedure follow-up schedule, from the requirements (follow-up tasks on day 3, 7 and 10).
-export const journey = [
-  { when: 'আজ', title: 'Call বা Appointment', text: 'Free Consultation-এ বাবুর বয়স ও ওজন জেনে আমরা সঠিক Method ও শাখা ঠিক করে দিই।' },
-  { when: 'খৎনার দিন', title: '15 মিনিটের Procedure', text: 'Local Anaesthesia, Child-Friendly পরিবেশ, আর মা-বাবা পাশেই থাকেন।' },
-  { when: 'Day 3', title: 'Device খোলা', text: 'মাত্র 10 সেকেন্ডে Device খোলা হয়। সাথে প্রথম Follow-up।' },
-  { when: 'Day 7', title: 'Follow-up Call', text: 'আমাদের টিম ফোন করে ক্ষত শুকানোর খোঁজ নেয় ও Aftercare Guidance দেয়।' },
-  { when: 'Day 10', title: 'Final Check-in', text: 'সম্পূর্ণ সুস্থতা নিশ্চিত হলে সাহসী বাবুর হাতে উপহার।' },
-]
-
-export const reasons = [
-  { icon: 'shield', title: 'Circumcision Only', text: 'বাংলাদেশে আমরাই প্রথম প্রতিষ্ঠান যারা শুধুমাত্র খৎনা সেবা দেয়। 6 বছরে 7,000-এর বেশি সফল খৎনা।' },
-  { icon: 'drop', title: 'Bloodless & Stitch-Free', text: 'আধুনিক Device-Based Method, তাই সেলাই বা ব্যান্ডেজের কোনো ঝামেলা নেই।' },
-  { icon: 'heart', title: 'Child-Friendly Environment', text: 'খেলনা, গল্প আর হাসিমুখে স্বাগতম। শিশুর ভয় কমাতে প্রতিটি ধাপ সাজানো।' },
-  { icon: 'stethoscope', title: 'MBBS Doctors', text: 'প্রশিক্ষিত MBBS ডাক্তার ও খৎনা Expert-দের হাতে প্রতিটি Procedure।' },
-  { icon: 'phone', title: 'Follow-up on Day 3, 7 & 10', text: 'খৎনার পরও আমরা ফোন করে খোঁজ নিই, যতদিন না বাবু পুরোপুরি সুস্থ।' },
-  { icon: 'moon', title: 'Islamic Values', text: 'সুন্নাহ মেনে, পর্দা ও শালীনতা বজায় রেখে প্রতিটি সেবা।' },
-]
-
-export const gifts = [
-  { icon: 'book', title: 'Study Scholarship', text: 'পড়াশোনায় উৎসাহ দিতে শিক্ষাবৃত্তি।' },
-  { icon: 'bike', title: 'Bicycle Gift', text: 'খেলাধুলা ও শারীরিক সক্রিয়তার জন্য।' },
-  { icon: 'plane', title: 'Family Tour', text: 'পুরো পরিবারের জন্য বেড়ানোর প্যাকেজ।' },
-]
-
-export const branches = [
+export const branches: Branch[] = [
   {
     slug: 'mirpur',
-    name: 'Mirpur Branch',
-    // Current website. The business card says: Road 03, House 59/60, Block A, near Mirpur-10 metro, Mirpur-6. CONFIRM.
-    address: 'বাড়ি 334/335, রোড 1, সেকশন 7, চলন্তিকা মোড় (মটো জিপি বিল্ডিং), মিরপুর, ঢাকা 1216',
-    map: 'Cholontika Mor, Mirpur 7, Dhaka',
-    image: 'parents-newborn',
-    position: '35% center',
+    name: { bn: 'মিরপুর শাখা', en: 'Mirpur Branch' },
+    short: { bn: 'মিরপুর-৭, চলন্তিকা মোড়', en: 'Mirpur-7, Cholontika Mor' },
+    address: { bn: '৪৩৪/৪৩৫, মটো জিপি বিল্ডিং, রোড-১, চলন্তিকা মোড় বাস স্ট্যান্ড, মিরপুর-৭, ঢাকা ১২১৬', en: '434/435 Moto GP Building, Road 1, Cholontika Mor Bus Stand, Mirpur-7, Dhaka 1216' },
+    landmarks: [
+      { bn: 'মটো জিপি বাইকের দোকানের বিল্ডিংয়ে', en: 'In the Moto GP motorbike shop building' },
+      { bn: 'চলন্তিকা মোড়ে নেমে যেকোনো বাইকের দোকানে মটো জিপির নাম বললেই দেখিয়ে দেবে', en: 'Get off at Cholontika Mor; any bike shop can point you to Moto GP' },
+      { bn: 'চালতা গাছের আড়ালে আমাদের সাইনবোর্ড ঢাকা পড়ে আছে', en: 'Our signboard is partly hidden behind an elephant-apple (chalta) tree' },
+    ],
+    mapUrl: 'https://maps.app.goo.gl/bVxc7fV7DcsGivUu5',
+    mapQuery: 'Cholontika Mor, Mirpur 7, Dhaka 1216',
+    photos: ['mirpur-03', 'mirpur-04', 'mirpur-07', 'mirpur-01', 'mirpur-05', 'mirpur-08', 'mirpur-02', 'mirpur-06'],
+    cover: 'mirpur-04',
   },
   {
     slug: 'shonir-akhra',
-    name: 'Shonir Akhra Branch',
-    address: 'নয়াপাড়া এইড ফার্মা, শনির আখড়ার বাম পাশে, দনিয়া রোড, যাত্রাবাড়ী, ঢাকা 1236',
-    map: 'Shonir Akhra, Donia Road, Jatrabari, Dhaka',
-    image: 'father-baby-glasses',
+    name: { bn: 'শনির আখড়া শাখা', en: 'Shonir Akhra Branch' },
+    short: { bn: 'শনির আখড়া, যাত্রাবাড়ী', en: 'Shonir Akhra, Jatrabari' },
+    address: { bn: 'শনির আখড়া, যাত্রাবাড়ী, ঢাকা-১২৩৬। আর এস টাওয়ারের পশ্চিম পাশে, স্বপ্ন ও এইড ফার্মার মাঝের বিল্ডিং (২য় তলা)', en: 'Shonir Akhra, Jatrabari, Dhaka 1236. West of RS Tower, the building between Shwapno and Aid Pharma (2nd floor)' },
+    landmarks: [
+      { bn: 'আর এস টাওয়ারের পশ্চিম পাশে, স্বপ্ন ও এইড ফার্মার মাঝের বিল্ডিং', en: 'West of RS Tower, between Shwapno and Aid Pharma' },
+      { bn: 'অথবা মেইন রোডের ব্যাংক এশিয়ার নিচ থেকে দক্ষিণা কিচেনের বাম পাশের গলি দিয়ে ঢুকুন', en: 'Or from the main road: take the lane left of Dakshina Kitchen, below Bank Asia' },
+      { bn: 'গলি থেকে রাস্তা বের হওয়ার আগে ডান পাশের বিল্ডিংয়ের ২য় তলায়', en: 'Second floor of the building on the right, before the lane meets the road' },
+    ],
+    floor: { bn: '২য় তলা', en: '2nd floor' },
+    mapUrl: 'https://maps.app.goo.gl/xuJNwgQZojFdU1xs6',
+    mapQuery: 'RS Tower, Shonir Akhra, Jatrabari, Dhaka 1236',
+    photos: ['shonir-akhra-02', 'shonir-akhra-03', 'shonir-akhra-04', 'shonir-akhra-01', 'shonir-akhra-05', 'shonir-akhra-06', 'shonir-akhra-07'],
+    cover: 'shonir-akhra-03',
   },
   {
     slug: 'banasree',
-    name: 'Banasree Branch',
-    address: 'বাড়ি 5, রোড 3, ব্লক এফ, বনশ্রী, ঢাকা 1219',
-    map: 'Block F, Road 3, Banasree, Dhaka',
-    image: 'eid-kids',
+    name: { bn: 'বনশ্রী শাখা', en: 'Banasree Branch' },
+    short: { bn: 'রামপুরা বনশ্রী, ব্লক এফ', en: 'Rampura Banasree, Block F' },
+    address: { bn: 'বাড়ি ০৫, রোড ০৩, ব্লক এফ, রামপুরা বনশ্রী, ঢাকা', en: 'House 05, Road 03, Block F, Rampura Banasree, Dhaka' },
+    landmarks: [
+      { bn: 'ফরাজী হসপিটালের বাম পাশের রাস্তায়', en: 'On the road to the left of Farazi Hospital' },
+      { bn: 'গোল্ডেন স্টার হোটেল ও মামনি বিউটি শপের মাঝের গলি', en: 'The lane between Golden Star Hotel and Mamoni Beauty Shop' },
+      { bn: 'বায়তুল কুদ্দুস জামে মসজিদের উল্টো দিকের বিল্ডিং', en: 'The building opposite Baitul Quddus Jame Masjid' },
+    ],
+    mapUrl: 'https://maps.app.goo.gl/UpEhhKNLKU6HQv6W8',
+    mapQuery: 'Block F, Road 3, Banasree, Dhaka',
+    photos: ['banasree-03', 'banasree-01', 'banasree-04', 'banasree-02', 'banasree-08', 'banasree-06', 'banasree-11', 'banasree-07', 'banasree-10', 'banasree-05', 'banasree-09'],
+    cover: 'banasree-03',
     isNew: true,
   },
 ]
+// CONFIRM: the brief asks to include active branches outside Dhaka; none were listed, so only these three are shown.
 
-export const doctors = [
+export type Doctor = {
+  slug: string
+  name: L
+  role: L
+  image?: string
+  performs: boolean
+  education?: L
+  workplace?: L
+  experience?: L
+  skills: L[]
+  bio: L
+  branches: string[]
+}
+
+export const doctors: Doctor[] = [
   {
     slug: 'dr-md-mamunur-rashid',
-    name: 'ডা. মো. মামুনুর রশীদ',
-    role: 'MBBS, Circumcision Specialist', // CONFIRM degrees and title
+    name: { bn: 'ডা. মো. মামুনুর রশীদ', en: 'Dr. Md. Mamunur Rashid' },
+    role: { bn: 'এমবিবিএস, সার্কামসিশন স্পেশালিস্ট', en: 'MBBS, Circumcision Specialist' },
     image: 'dr1',
-    branches: ['mirpur', 'shonir-akhra', 'banasree'], // CONFIRM
-    bio: 'ডা. মামুনুর রশীদ সাকিনা হেলথ সেন্টারের MBBS চিকিৎসক। শিশুদের Modern Device Circumcision-এ তিনি বিশেষভাবে প্রশিক্ষিত এবং প্রতিটি শিশুকে ধৈর্য ও আন্তরিকতা দিয়ে সামলান।',
+    performs: true,
+    education: { bn: 'এমবিবিএস', en: 'MBBS' }, // CONFIRM: institution and year
+    workplace: { bn: 'সাকিনা হেলথ সেন্টার', en: 'Sakina Health Center' }, // CONFIRM: other current posts
+    skills: [
+      { bn: 'অ্যালিসক্ল্যাম্প ডিভাইস খৎনা', en: 'AlisKlamp device circumcision' },
+      { bn: 'জেডএসআর ও স্ট্যাপলার খৎনা', en: 'ZSR and stapler circumcision' },
+      { bn: 'শিশুদের ব্যথা নিয়ন্ত্রণ ও লোকাল অ্যানেস্থেসিয়া', en: 'Pain control and local anaesthesia for children' },
+    ],
+    bio: {
+      bn: 'ডা. মো. মামুনুর রশীদ সাকিনা হেলথ সেন্টারে সরাসরি খৎনা সম্পন্ন করেন। আধুনিক ডিভাইসনির্ভর খৎনায় তিনি বিশেষভাবে দক্ষ এবং শিশুদের ধৈর্য ও আন্তরিকতার সাথে সামলানোর জন্য অভিভাবকদের কাছে পরিচিত।',
+      en: 'Dr. Md. Mamunur Rashid performs circumcisions at Sakina Health Center. He is skilled in modern device-based circumcision and known among parents for his patience with children.',
+    },
+    branches: ['mirpur', 'shonir-akhra', 'banasree'], // CONFIRM: branch-wise schedule
   },
   {
     slug: 'md-siam-uddin-sirajee',
-    name: 'মো. সিয়াম উদ্দিন সিরাজী',
-    role: 'Circumcision Expert', // CONFIRM
+    name: { bn: 'মো. সিয়াম উদ্দিন সিরাজী', en: 'Md. Siam Uddin Sirajee' },
+    role: { bn: 'সার্কামসিশন এক্সপার্ট', en: 'Circumcision Expert' },
     image: 'dr2',
+    performs: true,
+    skills: [
+      { bn: 'অ্যালিসক্ল্যাম্প ডিভাইস খৎনা', en: 'AlisKlamp device circumcision' },
+      { bn: 'শিশুবান্ধব ওটি পরিচালনা', en: 'Child-friendly theatre care' },
+      { bn: 'খৎনা-পরবর্তী পরিচর্যা ও ফলোআপ', en: 'Aftercare and follow-up' },
+    ],
+    bio: {
+      bn: 'মো. সিয়াম উদ্দিন সিরাজী সাকিনা হেলথ সেন্টারে সরাসরি খৎনা সম্পন্ন করেন। শিশু ও অভিভাবকের ভয় দূর করে পুরো প্রক্রিয়াটি সহজ ও স্বস্তিদায়ক করাই তাঁর কাজের মূল লক্ষ্য।',
+      en: 'Md. Siam Uddin Sirajee performs circumcisions at Sakina Health Center. His focus is taking the fear out of the day for both the child and the parents.',
+    },
     branches: ['mirpur', 'shonir-akhra', 'banasree'], // CONFIRM
-    bio: 'মো. সিয়াম উদ্দিন সিরাজী সাকিনার Circumcision Expert টিমের সদস্য। শিশু ও অভিভাবকদের ভয় দূর করে পুরো Procedure সহজ করে তোলাই তাঁর কাজের মূল লক্ষ্য।',
+  },
+  {
+    slug: 'arafat',
+    name: { bn: 'আরাফাত', en: 'Arafat' }, // CONFIRM: full name and photo
+    role: { bn: 'অ্যাডভাইজর ও কো-অর্ডিনেটর', en: 'Advisor & Coordinator' },
+    performs: false,
+    skills: [
+      { bn: 'চিকিৎসা সেবার সমন্বয়', en: 'Care coordination' },
+      { bn: 'অভিভাবক পরামর্শ', en: 'Guidance for parents' },
+    ],
+    bio: {
+      bn: 'আরাফাত সাকিনা হেলথ সেন্টারের অ্যাডভাইজর ও কো-অর্ডিনেটর। শাখাগুলোর সেবা ও চিকিৎসকদের সময়সূচির সমন্বয় তাঁর দায়িত্ব।',
+      en: 'Arafat is Sakina Health Center’s advisor and coordinator, looking after how care and doctors’ schedules run across the branches.',
+    },
+    branches: ['mirpur', 'shonir-akhra', 'banasree'],
   },
 ]
 
-// Real reels from the clinic's Facebook page and YouTube channel. Titles read from the thumbnails.
-export const reels = [
-  { image: 'reel1', url: 'https://www.facebook.com/share/r/1Fg4d69P4C/', title: '5 মাস বয়সে খৎনা' },
-  { image: 'reel2', url: 'https://www.facebook.com/share/r/184SCt1mb2/', title: '45 বছর ধরে খৎনা করান' },
-  { image: 'reel3', url: 'https://www.facebook.com/share/r/19Lnkg1rdY/', title: 'খৎনা হোক ভয়মুক্ত!' },
-  { image: 'reel4', url: 'https://www.facebook.com/share/r/1JbAdbYktc/', title: 'প্রস্রাব করায় কষ্ট হয়?' },
-  { image: 'reel5', url: 'https://youtube.com/shorts/mIUnnIPSDCs', title: 'আব্বার খুব সাহসী ছেলে!' },
-  { image: 'reel6', url: 'https://www.facebook.com/share/r/1BhVRguRW5/', title: 'নতুন মা হতে যাচ্ছেন?' },
+// Real reels from the clinic's Facebook page and YouTube channel, sorted into the categories the client asked for.
+export const videoCategories = [
+  { key: 'doctor', label: { bn: 'ডাক্তারের কথা', en: 'Doctor Talks' } },
+  { key: 'parents', label: { bn: 'অভিভাবকের অভিজ্ঞতা', en: 'Parent Testimonials' } },
+  { key: 'child', label: { bn: 'শিশুর অভিজ্ঞতা', en: 'Child Experience' } },
+  { key: 'awareness', label: { bn: 'খৎনা সচেতনতা', en: 'Circumcision Awareness' } },
+  { key: 'aftercare', label: { bn: 'পরিচর্যা ও নির্দেশনা', en: 'Aftercare & Guidelines' } },
+] as const
+export type VideoCat = (typeof videoCategories)[number]['key']
+
+export const reels: { image: string; url: string; title: L; cat: VideoCat }[] = [
+  { image: 'reel1', url: 'https://www.facebook.com/share/r/1Fg4d69P4C/', title: { bn: '৫ মাস বয়সে খৎনা', en: 'Circumcision at five months' }, cat: 'parents' },
+  { image: 'reel2', url: 'https://www.facebook.com/share/r/184SCt1mb2/', title: { bn: '৪৫ বছর ধরে খৎনা করান', en: '45 years of performing circumcision' }, cat: 'doctor' },
+  { image: 'reel3', url: 'https://www.facebook.com/share/r/19Lnkg1rdY/', title: { bn: 'খৎনা হোক ভয়মুক্ত!', en: 'Circumcision without fear' }, cat: 'child' },
+  { image: 'reel4', url: 'https://www.facebook.com/share/r/1JbAdbYktc/', title: { bn: 'প্রস্রাব করায় কষ্ট হয়?', en: 'Trouble passing urine?' }, cat: 'awareness' },
+  { image: 'reel5', url: 'https://youtube.com/shorts/mIUnnIPSDCs', title: { bn: 'আব্বার খুব সাহসী ছেলে!', en: 'Daddy’s brave boy' }, cat: 'child' },
+  { image: 'reel6', url: 'https://www.facebook.com/share/r/1BhVRguRW5/', title: { bn: 'নতুন মা হতে যাচ্ছেন?', en: 'Becoming a new mother?' }, cat: 'awareness' },
 ]
+// CONFIRM: no Doctor Talk / Aftercare reels supplied yet beyond these; the categories are ready for more.
 
-// SAMPLE reviews for the design only. Replace with real Google / Facebook reviews before launch.
-export const reviews = [
-  { name: 'ফারহানা আক্তার', place: 'মিরপুর', child: '4 মাসের বাবু', text: 'খুব ভয় পাচ্ছিলাম, কিন্তু 15 মিনিটেই সব শেষ। বাসায় এসে বাবু স্বাভাবিকভাবে দুধ খেয়েছে, ঘুমিয়েছে। 3 দিন পর Device খোলার সময় টেরই পায়নি।' },
-  { name: 'আব্দুল্লাহ আল মামুন', place: 'যাত্রাবাড়ী', child: '6 বছরের ছেলে', text: 'ছেলে খুব চঞ্চল, অন্য জায়গায় সামলাতে পারেনি। এখানে ডাক্তার গল্প করতে করতে কাজ শেষ করেছেন। পরের দিনই স্কুলের গল্প করছিল।' },
-  { name: 'সুমাইয়া ইসলাম', place: 'বনশ্রী', child: '2 বছরের বাবু', text: '3, 7 আর 10 দিনে নিজে থেকে ফোন করে খোঁজ নিয়েছে। এই Follow-up-টাই সবচেয়ে ভালো লেগেছে।' },
-  { name: 'রাশেদুল করিম', place: 'শনির আখড়া', child: '8 বছরের ছেলে', text: 'পরিবেশ পরিষ্কার, স্টাফরা আন্তরিক। ছেলে উপহার পেয়ে এত খুশি যে ভয়ের কথা ভুলেই গেছে।' },
-]
-
-export const faqs = [
-  { q: 'খৎনার সময় বাবু কি ব্যথা পাবে?', a: 'Spray ও Local Anaesthesia দিয়ে জায়গাটি অবশ করা হয়, তাই Procedure-এর সময় ব্যথা প্রায় থাকে না। Injection-এর সময় সামান্য অস্বস্তি হতে পারে।' },
-  { q: 'খৎনার সময় বাবুকে কি সম্পূর্ণ অজ্ঞান করা হয়?', a: 'না। শুধু নির্দিষ্ট জায়গাটি অবশ করা হয়। বাবু জেগে থাকে এবং মা-বাবা পাশে থাকতে পারেন।' },
-  { q: 'আমার বাবুর জন্য কোন Method ভালো?', a: 'বয়স, ওজন ও শারীরিক অবস্থা দেখে ডাক্তার Method ঠিক করেন। শিশুদের জন্য AlisKlamp সবচেয়ে বেশি ব্যবহৃত, বড়দের জন্য Stapler Method। Free Consultation-এ কল করে জেনে নিন।' },
-  { q: 'খৎনার পর সুস্থ হতে কতদিন লাগে?', a: 'AlisKlamp-এ 3 দিনে Device খোলা হয়, ZSR Method-এ 1–2 দিনে স্বাভাবিক চলাফেরা করা যায়। পুরোপুরি শুকাতে সাধারণত 7–10 দিন লাগে।' },
-  { q: 'খৎনার আগে কী প্রস্তুতি নিতে হবে?', a: 'বাবুকে গোসল করিয়ে ঢিলেঢালা জামা পরিয়ে আনুন, হালকা খাবার খাইয়ে আনুন। কোনো অসুখ বা ওষুধ চললে আগেই জানান।' },
-  { q: 'খরচ কত?', a: 'খরচ Method ও বয়সের উপর নির্ভর করে। বিস্তারিত জানতে 01973-932390 নম্বরে কল করুন বা WhatsApp-এ মেসেজ দিন।' }, // CONFIRM: publish prices?
-]
-
-export type Post = { slug: string; image: string; date: string; title: string; excerpt: string; body: string[]; minutes: number }
-
-export const posts: Post[] = [
-  {
-    slug: 'first-circumcision-ibrahim',
-    image: 'blog1',
-    date: '2026-09-14',
-    minutes: 4,
-    title: 'পৃথিবীর প্রথম খৎনা: হযরত ইব্রাহিম (আ.)',
-    excerpt: 'খৎনার ইতিহাস শুরু হয়েছিল হযরত ইব্রাহিম (আ.)-এর মাধ্যমে, 80 বছর বয়সে। জানুন সুন্নাতে খৎনার শিকড়।',
-    body: [
-      'হাদিসে বর্ণিত আছে, হযরত ইব্রাহিম (আ.) 80 বছর বয়সে খৎনা করেছিলেন। সেই থেকে খৎনা ফিতরাত বা স্বভাবজাত সুন্নাতের অংশ।',
-      'রাসূলুল্লাহ (সা.) খৎনাকে পাঁচটি ফিতরাতের একটি বলে উল্লেখ করেছেন। তাই মুসলিম পরিবারে এটি শুধু চিকিৎসা নয়, একটি ইবাদতও।',
-    ],
-  },
-  {
-    slug: 'right-age-for-khatna',
-    image: 'bd-mother-sari',
-    date: '2026-10-02',
-    minutes: 5,
-    title: 'খৎনার সঠিক বয়স কোনটি?',
-    excerpt: '7 দিন, 1–3 মাস নাকি 5–7 বছর? সুন্নাহ ও Medical Science কী বলে, সহজ ভাষায়।',
-    body: [
-      'সুন্নাহ অনুযায়ী সপ্তম দিনে খৎনা করা উত্তম। চিকিৎসকদের মতে 1–3 মাস বয়সে ব্যথা কম হয় এবং ক্ষত দ্রুত শুকায়।',
-      'বাংলাদেশে অনেকেই 5–7 বছর বয়সে খৎনা করান। যেকোনো বয়সেই Modern Device Method-এ নিরাপদে খৎনা সম্ভব, শুধু বালেগ হওয়ার আগে শেষ করা জরুরি।',
-    ],
-  },
-  {
-    slug: 'aftercare-first-week',
-    image: 'toddler-crawl',
-    date: '2026-10-20',
-    minutes: 6,
-    title: 'খৎনার পর প্রথম 7 দিনের Aftercare',
-    excerpt: 'গোসল, পোশাক, খাবার আর কখন ডাক্তারকে ফোন করবেন। প্রতিটি দিনের সহজ Checklist।',
-    body: [
-      'প্রথম দিন বাবুকে ঢিলেঢালা প্যান্ট পরান এবং ডাক্তারের দেওয়া ওষুধ সময়মতো খাওয়ান। Device Method-এ গোসল করানো যায়।',
-      'লালচে ভাব, অতিরিক্ত ফোলা বা জ্বর দেখলে সাথে সাথে আমাদের Hotline-এ কল করুন।',
-    ],
-  },
-  {
-    slug: 'preparing-your-child',
-    image: 'bd-kids',
-    date: '2026-11-04',
-    minutes: 4,
-    title: 'বাচ্চাকে খৎনার জন্য মানসিকভাবে প্রস্তুত করবেন যেভাবে',
-    excerpt: 'ভয় নয়, গর্ব। গল্প, উপহার আর সত্যি কথা দিয়ে বাচ্চার মন প্রস্তুত করার কয়েকটি উপায়।',
-    body: [
-      'বাচ্চাকে মিথ্যা বলবেন না। সহজ ভাষায় বলুন যে এটি একটি সুন্নাত এবং বড় হওয়ার একটি ধাপ।',
-      'প্রিয় খেলনা বা বই সাথে আনুন। সাকিনায় আমাদের টিম গল্প আর খেলার মাধ্যমে বাচ্চাকে ব্যস্ত রাখে।',
-    ],
-  },
-  {
-    slug: 'device-vs-conventional',
-    image: 'doctor',
-    date: '2026-11-22',
-    minutes: 5,
-    title: 'Device Method বনাম প্রচলিত খৎনা',
-    excerpt: 'সেলাই, রক্তপাত আর সেরে ওঠার সময়ে পার্থক্য কোথায়? তুলনা করে দেখুন।',
-    body: [
-      'প্রচলিত পদ্ধতিতে সেলাই ও ব্যান্ডেজ লাগে এবং কয়েকদিন বিশ্রাম নিতে হয়। Device Method-এ সেলাই লাগে না এবং বাবু সাথে সাথেই হাঁটতে পারে।',
-    ],
-  },
-  {
-    slug: 'newborn-khatna-myths',
-    image: 'newborn',
-    date: '2026-12-05',
-    minutes: 3,
-    title: 'নবজাতকের খৎনা নিয়ে 5টি ভুল ধারণা',
-    excerpt: '"এত ছোট বাচ্চার খৎনা ঝুঁকিপূর্ণ" — সত্যিই কি তাই? প্রচলিত ভুল ধারণাগুলো ভেঙে দিই।',
-    body: [
-      'নবজাতকের খৎনা সঠিক হাতে ও Modern Method-এ করা হলে নিরাপদ, এবং এই বয়সেই ক্ষত সবচেয়ে দ্রুত শুকায়।',
-    ],
-  },
+// FAQ: from the client's call-centre deck (16 questions + quick-response sheet). Sales-only answers
+// (e.g. a home visit for a quoted price, referrals elsewhere, training requests) are left out of the public site.
+export type Faq = { q: L; a: L; tags: string[] }
+export const faqs: Faq[] = [
+  { tags: ['home', 'age'], q: { bn: 'খৎনার সঠিক সময় ও বয়স কোনটি?', en: 'What is the best age for circumcision?' }, a: { bn: 'নবজাতক থেকে ৩ বছর বয়স খৎনার জন্য সবচেয়ে উপযুক্ত সময়। এই বয়সে ক্ষত দ্রুত সেরে ওঠে। তবে শিশুর শারীরিক অবস্থা ও চিকিৎসকের মূল্যায়নের ভিত্তিতে যেকোনো বয়সেই নিরাপদে খৎনা সম্ভব।', en: 'From newborn to three years is the ideal time, as the skin heals fastest at this age. With a doctor’s assessment, circumcision can be done safely at any age.' } },
+  { tags: ['home', 'pain'], q: { bn: 'খৎনার সময় বাবু কি ব্যথা পাবে?', en: 'Will my child feel pain?' }, a: { bn: 'প্রথমে অ্যানেস্থেটিক স্প্রে, তারপর লোকাল অ্যানেস্থেসিয়া দেওয়া হয়। শুধু ইনজেকশনের সময় হালকা পিঁপড়ার কামড়ের মতো লাগতে পারে; জায়গাটি অবশ হওয়ার পর খৎনার সময় আর ব্যথা থাকে না।', en: 'An anaesthetic spray is used first, then a local anaesthetic. The injection may feel like a light ant bite; once the area is numb, the procedure itself is pain-free.' } },
+  { tags: ['home', 'pain'], q: { bn: 'বাবুকে কি সম্পূর্ণ অজ্ঞান করা হয়?', en: 'Is my child put to sleep?' }, a: { bn: 'না। সাধারণত সম্পূর্ণ অজ্ঞান করার প্রয়োজন হয় না। শুধু নির্দিষ্ট স্থানটি অবশ করা হয়; বাবুর পুরো শরীর স্বাভাবিক থাকে।', en: 'No. Full anaesthesia is usually not needed. Only the specific area is numbed and the rest of the body stays normal.' } },
+  { tags: ['home', 'ot'], q: { bn: 'ওটিতে কি বাবা-মা পাশে থাকতে পারবেন?', en: 'Can parents stay in the theatre?' }, a: { bn: 'হ্যাঁ। চিকিৎসাগত পরিস্থিতি অনুকূল থাকলে বাবা-মা ওটিতে সন্তানের পাশে থাকতে পারেন। পরিচিত মানুষের উপস্থিতি শিশুকে সাহস জোগায়; অনেক শিশু মোবাইলে কার্টুন দেখতে দেখতেই খৎনা শেষ করে ফেলে।', en: 'Yes. When it is medically suitable, parents can stay beside their child in the theatre. Many children watch cartoons on a phone while it happens.' } },
+  { tags: ['home', 'care'], q: { bn: 'খৎনার পর গোসল করানো যাবে কি?', en: 'Can my child bathe afterwards?' }, a: { bn: 'হ্যাঁ। অ্যালিসক্ল্যাম্প ডিভাইস পরা অবস্থাতেই সেলাই-ব্যান্ডেজ ছাড়া প্রতিদিন স্বাভাবিকভাবে গোসল করানো যায়। প্রথম তিন দিন নিয়মিত গোসল ডিভাইস অপসারণের সময় অস্বস্তিও কমায়।', en: 'Yes. With the AlisKlamp device on, and no stitches or bandage, your child can bathe normally every day. Regular baths in the first three days also make removing the device easier.' } },
+  { tags: ['care'], q: { bn: 'বাবু কি ডায়াপার পরতে পারবে?', en: 'Can my baby wear a diaper?' }, a: { bn: 'হ্যাঁ। অ্যালিসক্ল্যাম্প ডিভাইসের রিং প্রোটেকশনের কারণে খৎনার পর ঢিলেঢালা ডায়াপার পরানো যায়।', en: 'Yes. Thanks to the AlisKlamp ring’s protection, a loose diaper can be worn after the procedure.' } },
+  { tags: ['home', 'care'], q: { bn: 'সুস্থ হতে কতদিন লাগে? স্কুলে কবে যেতে পারবে?', en: 'How long does healing take? When can he go back to school?' }, a: { bn: 'অ্যালিসক্ল্যাম্প পদ্ধতিতে সাধারণত ৭–১৫ দিনের মধ্যে ক্ষত অনেকটাই সেরে আসে; কারো ক্ষেত্রে ২১ দিন বা তার বেশি লাগতে পারে। আমাদের অভিজ্ঞতায় অনেক শিশু ৭–৮ দিনের মধ্যেই স্কুলে ফিরে যায়।', en: 'With AlisKlamp the wound is largely healed in 7–15 days, though some children take 21 days or more. In our experience many go back to school within 7–8 days.' } },
+  { tags: ['care'], q: { bn: 'বাবু খুব চঞ্চল বা অটিজম থাকলে ডিভাইসে হাত দিলে সমস্যা হবে?', en: 'My child is very active or autistic. Is it a problem if he touches the device?' }, a: { bn: 'ডিভাইসটি লক করা থাকে, তাই সাধারণ টানাটানিতে কিছু হয় না। প্রথম দিন একটু খেয়াল রাখতে হবে, এরপর শিশু নিজেই সাবধানে থাকে।', en: 'The device is locked, so ordinary tugging does no harm. Keep an eye on him the first day; after that children usually take care on their own.' } },
+  { tags: ['home', 'trust'], q: { bn: 'সবাই নিজেদের সেরা বলে, কেন সাকিনার ওপর ভরসা করব?', en: 'Everyone says they are the best. Why trust Sakina?' }, a: { bn: 'সাকিনা ২০২০ সাল থেকে শুধুমাত্র খৎনা নিয়েই কাজ করছে এবং ১০,০০০-এরও বেশি সফল খৎনা সম্পন্ন করেছে। আমাদের কাছে হাজারো শিশুর রেকর্ড আছে; আপনি সরাসরি সেন্টারে এসে যাচাই করে দেখতে পারেন।', en: 'Sakina has worked on nothing but circumcision since 2020 and has completed more than 10,000. We keep records of thousands of children, and you are welcome to visit and see for yourself.' } },
+  { tags: ['trust'], q: { bn: 'আপনারা কি আসল তুর্কি ডিভাইস ব্যবহার করেন?', en: 'Do you use genuine Turkish devices?' }, a: { bn: 'হ্যাঁ। আমরা অফিসিয়াল ইমপোর্টারের কাছ থেকে ডিভাইস সংগ্রহ করি। আমাদের কেয়ার সার্ভিস খৎনার পর এক মাস পর্যন্ত চলে, তাই শিশুর ক্ষতি হতে পারে এমন নকল জিনিস আমরা ব্যবহার করি না।', en: 'Yes. We source devices from the official importer. Our care service continues for a month after the procedure, so we never use counterfeit products that could harm a child.' } },
+  { tags: ['trust'], q: { bn: 'আপনাদের ভিডিওগুলো কি পেইড?', en: 'Are your videos paid promotions?' }, a: { bn: 'একদমই না। আমাদের কাছে ১০০০-এরও বেশি অভিভাবকের নিজস্ব ভিডিও জমা আছে। আপনি যেকোনো শুক্রবার সেন্টারে এসে সরাসরি অভিভাবক ও শিশুদের সন্তুষ্টি দেখে নিশ্চিত হতে পারেন।', en: 'Not at all. We have more than 1,000 videos recorded by parents themselves. Visit on any Friday and meet parents and children in person.' } },
+  { tags: ['doctors'], q: { bn: 'খৎনা কারা করেন? পছন্দের ডাক্তার পাওয়া যাবে?', en: 'Who performs the procedure? Can I choose a doctor?' }, a: { bn: 'প্রতিটি শাখায় অভিজ্ঞ এমবিবিএস ডাক্তার ও খৎনা এক্সপার্ট রয়েছেন। ডা. মো. মামুনুর রশীদ ও মো. সিয়াম উদ্দিন সিরাজী সরাসরি খৎনা করেন; আরাফাত আমাদের অ্যাডভাইজর ও কো-অর্ডিনেটর। পছন্দের ডাক্তার ও তারিখ জানালে আমরা সময় কনফার্ম করি।', en: 'Every branch has experienced MBBS doctors and circumcision experts. Dr. Md. Mamunur Rashid and Md. Siam Uddin Sirajee perform procedures; Arafat is our advisor and coordinator. Tell us your preferred doctor and date and we will confirm a time.' } },
+  { tags: ['branches'], q: { bn: 'আপনাদের সেন্টার কোথায় কোথায় আছে?', en: 'Where are your centres?' }, a: { bn: 'ঢাকায় আমাদের তিনটি শাখা: মিরপুর-৭, শনির আখড়া ও বনশ্রী। প্রতিটি শাখা প্রতিদিন সকাল ১১টা থেকে সন্ধ্যা ৭টা পর্যন্ত খোলা। আপনার লোকেশন জানালে কাছের শাখার ম্যাপ পাঠিয়ে দিই।', en: 'We have three branches in Dhaka: Mirpur-7, Shonir Akhra and Banasree, each open daily from 11 am to 7 pm. Tell us where you are and we will send you the map to the nearest one.' } },
+  { tags: ['branches'], q: { bn: 'খৎনার পর কি লং জার্নি করা যাবে?', en: 'Can we travel a long way after the procedure?' }, a: { bn: 'অতিরিক্ত লং জার্নি এড়ানো ভালো। তবে মুন্সীগঞ্জসহ ঢাকার বাইরের বিভিন্ন জেলা থেকে এসেও অনেকে সফলভাবে খৎনা করিয়ে গেছেন।', en: 'Very long journeys are best avoided, though many families from outside Dhaka, including Munshiganj, have come and gone home without problems.' } },
+  { tags: ['price'], q: { bn: 'আপনাদের খরচ অন্য জায়গার চেয়ে বেশি কেন?', en: 'Why do you cost more than other places?' }, a: { bn: 'মান অনুযায়ী খরচ ভিন্ন হয়। সাকিনা ছয় বছরের বেশি সময় ধরে শুধুমাত্র খৎনা নিয়ে কাজ করছে; অভিজ্ঞ ডাক্তার, অরিজিনাল তুর্কি ডিভাইস ও হাইজিনে আমরা কোনো আপস করি না। সন্তানের নিরাপত্তার প্রশ্নে সামান্য সাশ্রয়ের চেয়ে অভিজ্ঞ হাত বেছে নেওয়াই নিরাপদ।', en: 'Price follows quality. For over six years Sakina has done nothing but circumcision, and we never compromise on experienced doctors, original Turkish devices or hygiene. With your child’s safety at stake, experience is worth more than a small saving.' } },
+  { tags: ['price'], q: { bn: 'বাসায় এসে খৎনা করানো যাবে?', en: 'Can you come to our home?' }, a: { bn: 'হ্যাঁ, সম্ভব। তবে এক্সপার্ট টিম বাসায় গেলে সেন্টারের বুকিং বন্ধ রাখতে হয় এবং যাতায়াত খরচ থাকে, তাই অতিরিক্ত চার্জ যুক্ত হয়। বিস্তারিত জানতে হটলাইনে কল করুন।', en: 'Yes. A home visit means the team’s centre bookings are paused and there is travel involved, so an extra charge applies. Call the hotline for details.' } },
+  { tags: ['price'], q: { bn: 'শিক্ষক, ইমাম বা মেম্বারশিপ কার্ডে কি ছাড় আছে?', en: 'Is there a discount for teachers, imams or members?' }, a: { bn: 'আমরা আলেমদের সম্মান করি; আর্থিক অবস্থা দুর্বল হলে আলোচনা সাপেক্ষে ছাড় সম্ভব। মেম্বারশিপ কার্ডে পলিসি অনুযায়ী সর্বনিম্ন ৫০০ টাকা ছাড় পাবেন।', en: 'We respect our scholars, and a discount is possible on discussion where finances are tight. Membership cardholders get at least Tk 500 off under our policy.' } }, // CONFIRM: discount policy is current
+  { tags: ['visit'], q: { bn: 'আগে এসে সেন্টার দেখে যেতে পারব?', en: 'Can we visit the centre before deciding?' }, a: { bn: 'অবশ্যই। দ্বিধায় থাকলে আগে এসে আমাদের সেন্টার ও পরিবেশ দেখে যান; পছন্দ হলে তারপর সিদ্ধান্ত নিন। সেন্টারে রাতে থাকার ব্যবস্থা নেই, প্রতিদিন সন্ধ্যা ৭টায় বন্ধ হয়।', en: 'Of course. Come and see the centre and its environment first, then decide. There is no overnight stay; centres close at 7 pm.' } },
 ]

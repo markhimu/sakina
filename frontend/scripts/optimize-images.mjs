@@ -15,6 +15,9 @@ fs.mkdirSync(OUT, { recursive: true })
 const sources = {}
 for (const f of fs.readdirSync('raw')) if (/\.(jpe?g|png)$/i.test(f)) sources[f.replace(/\.[^.]+$/, '')] = path.join('raw', f)
 for (const f of fs.readdirSync('raw/client')) if (/\.(jpe?g|png)$/i.test(f)) sources[f.replace(/\.[^.]+$/, '')] = path.join('raw/client', f)
+// Real branch photos (WhatsApp, Dec 2026), deduplicated and renamed <branch>-NN by hand from ../revision.
+const branchPhotos = new Set()
+for (const f of fs.readdirSync('raw/branches')) if (/\.jpe?g$/i.test(f)) { const n = f.replace(/\.[^.]+$/, ''); sources[n] = path.join('raw/branches', f); branchPhotos.add(n) }
 
 // Photos the client supplied in ../ (Dec 2026), cropped to the frame each one fills on the site.
 // Crop boxes are fractions of the original: left, top, width, height.
@@ -38,7 +41,9 @@ for (const [name, file] of Object.entries(sources)) {
       width: Math.round(w * crop.width), height: Math.round(h * crop.height),
     }).toBuffer()
   }
-  const base = sharp(input).rotate().flatten({ background: '#ffffff' })
+  let base = sharp(input).rotate().flatten({ background: '#ffffff' })
+  // phone shots of the clinics: a touch brighter, warmer colour, crisper
+  if (branchPhotos.has(name)) base = base.modulate({ brightness: 1.04, saturation: 1.08 }).linear(1.04, -4).sharpen({ sigma: 0.7 })
   const big = await base.clone().resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 78, effort: 5 }).toFile(path.join(OUT, `${name}.webp`))
   await base.clone().resize({ width: 760, withoutEnlargement: true }).webp({ quality: 74, effort: 5 }).toFile(path.join(OUT, `${name}-sm.webp`))
   manifest[name] = { w: big.width, h: big.height }
@@ -59,6 +64,9 @@ for (const [v, f] of Object.entries(variants)) {
   const word = await cut(file, { left: 160, top: 599, width: 775, height: 245 })
   await sharp(mark).resize({ height: 200 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `logo-mark-${v}.png`))
   await sharp(word).resize({ height: 140 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `logo-word-${v}.png`))
+  // stacked logo (mark above wordmark): the client's main logo
+  const stackCrop = await sharp(file).extract({ left: 140, top: 220, width: 820, height: 640 }).png().toBuffer()
+  await sharp(await sharp(stackCrop).trim({ threshold: 10 }).png().toBuffer()).resize({ height: 260 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, `logo-stack-${v}.png`))
   if (v === 'teal') {
     const clear = { r: 0, g: 0, b: 0, alpha: 0 }
     await sharp(mark).resize(64, 64, { fit: 'contain', background: clear }).png().toFile('public/favicon.png')

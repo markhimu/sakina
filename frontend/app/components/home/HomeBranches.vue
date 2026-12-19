@@ -1,47 +1,36 @@
 <script setup lang="ts">
-import { branches } from '~/data/site'
+import { branches, site } from '~/data/site'
 
-// Hovering a branch swaps the photo on the right, which slides in from below.
-const active = ref(0)
+const t = useT()
 </script>
 
 <template>
-  <section class="py-24 lg:py-32">
+  <section class="section border-t border-line">
     <div class="wrap">
-      <h2 v-split class="h-section max-w-2xl">ঢাকার তিন প্রান্তে, আপনার কাছেই</h2>
-      <div class="mt-14 grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
-        <ul v-reveal class="border-t border-line">
-          <li v-for="(b, i) in branches" :key="b.slug" data-stagger class="border-b border-line">
-            <NuxtLink
-              :to="`/branches#${b.slug}`" class="group flex items-center gap-4 py-7 pr-1 transition-[padding] duration-500 hover:pl-3 sm:gap-6"
-              @mouseenter="active = i" @focus="active = i"
-            >
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition duration-500" :class="active === i ? 'bg-teal text-white' : 'bg-mint text-teal'">
-                <AppIcon name="map" :size="24" />
-              </span>
-              <span class="flex-1">
-                <span class="flex items-center gap-3">
-                  <span class="font-head text-[26px] font-bold transition" :class="active === i ? 'text-teal' : 'text-ink'">{{ b.name }}</span>
-                  <span v-if="b.isNew" class="rounded-full bg-lime/40 px-2.5 py-0.5 text-[12.5px] font-semibold text-teal-deep">New</span>
-                </span>
-                <span class="mt-1 block text-[15.5px]">{{ b.address }}</span>
-              </span>
-              <AppIcon name="arrow-up-right" :size="24" class="shrink-0 transition duration-500" :class="active === i ? 'rotate-45 text-teal' : 'text-slate'" />
-            </NuxtLink>
-          </li>
-        </ul>
-        <div class="relative hidden lg:block">
-          <div class="arch sticky top-32 aspect-[4/5]">
-            <TransitionGroup
-              enter-active-class="transition duration-[900ms] ease-(--ease-out-soft)" enter-from-class="translate-y-full scale-110"
-              leave-active-class="transition duration-[900ms] ease-(--ease-out-soft)" leave-to-class="-translate-y-1/3 opacity-0"
-            >
-              <div v-for="(b, i) in branches" v-show="active === i" :key="b.slug" class="absolute inset-0">
-                <Pic :name="b.image" :alt="b.name" sizes="420px" :position="b.position ?? 'center'" />
-              </div>
-            </TransitionGroup>
-          </div>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div class="max-w-2xl">
+          <h2 v-split class="h-section">{{ t('ঢাকায় আমাদের তিনটি শাখা', 'Our three branches in Dhaka') }}</h2>
+          <p v-reveal class="lead mt-4">{{ t('প্রতিটি শাখা শিশুবান্ধবভাবে সাজানো। প্রতিদিন সকাল ১১টা থেকে সন্ধ্যা ৭টা পর্যন্ত খোলা; জানুয়ারি পর্যন্ত কোনো সাপ্তাহিক বন্ধ নেই।', 'Every branch is designed for children. Open daily 11 am – 7 pm, with no weekly holiday until January.') }}</p>
         </div>
+        <NuxtLinkLocale v-reveal to="/branches" class="btn-line shrink-0">{{ t('সব শাখা', 'All branches') }} <AppIcon name="arrow" :size="18" /></NuxtLinkLocale>
+      </div>
+      <div v-reveal class="mt-12 grid gap-6 md:grid-cols-3">
+        <article v-for="b in branches" :key="b.slug" data-stagger class="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition duration-500 hover:border-teal/40 hover:shadow-[0_30px_60px_-40px_rgba(3,129,97,.6)]">
+          <NuxtLinkLocale :to="`/branches/${b.slug}`" class="relative block aspect-[4/3] overflow-hidden">
+            <Pic :name="b.cover" :alt="t(b.name)" sizes="(min-width:768px) 400px, 92vw" class="transition duration-[1.2s] ease-(--ease-out-soft) group-hover:scale-110" />
+            <span v-if="b.isNew" class="absolute left-4 top-4 rounded-full bg-green px-3 py-1 text-[13px] font-bold text-white">{{ t('নতুন শাখা', 'New branch') }}</span>
+            <span class="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[13px] font-bold text-teal"><AppIcon name="image" :size="15" /> {{ useNum()(b.photos.length) }}</span>
+          </NuxtLinkLocale>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-[22px]">{{ t(b.name) }}</h3>
+            <p class="mt-2 flex gap-2 text-[15px]"><AppIcon name="map" :size="18" class="mt-1 shrink-0 text-teal" />{{ t(b.address) }}</p>
+            <p class="mt-2 flex gap-2 text-[15px]"><AppIcon name="clock" :size="18" class="mt-1 shrink-0 text-teal" />{{ t(site.hours) }}</p>
+            <div class="mt-auto flex flex-wrap gap-2 pt-5">
+              <NuxtLinkLocale :to="`/branches/${b.slug}`" class="btn-teal !px-5 !py-3 text-[14.5px]">{{ t('বিস্তারিত', 'Details') }}</NuxtLinkLocale>
+              <a :href="b.mapUrl" target="_blank" rel="noopener" class="btn-line !px-5 !py-3 text-[14.5px]"><AppIcon name="directions" :size="16" /> {{ t('ম্যাপ', 'Map') }}</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>

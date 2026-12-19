@@ -9,7 +9,7 @@ const done = ref(false)
 onMounted(() => {
   const el = root.value!
   const finish = () => { ready.value = true; done.value = true }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('sakina-intro')) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || sessionStorage.getItem('sakina-intro')) {
     finish()
     return
   }
@@ -17,10 +17,11 @@ onMounted(() => {
   const ring = el.querySelector<SVGCircleElement>('circle')!
   const len = ring.getTotalLength()
   gsap.set(ring, { strokeDasharray: len, strokeDashoffset: len })
-  gsap.timeline({ onComplete: finish })
+  // Safety net: never hold the page for more than 5 s (slow devices, throttled background tabs).
+  const safety = setTimeout(finish, 5000)
+  gsap.timeline({ onComplete: () => { clearTimeout(safety); finish() } })
     .to(ring, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' })
-    .from('[data-pl-mark]', { scale: 0.4, opacity: 0, rotate: -25, duration: 1, ease: 'back.out(1.8)' }, 0.15)
-    .from('[data-pl-word]', { yPercent: 100, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.6)
+    .from('[data-pl-mark]', { yPercent: 40, scale: 0.7, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.15)
     .to('[data-pl-inner]', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'power2.in' }, 1.55)
     .to(el, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.8)
     .add(() => { ready.value = true }, 2.15)
@@ -29,15 +30,14 @@ onMounted(() => {
 
 <template>
   <div v-if="!done" ref="root" class="preloader fixed inset-0 z-[100] flex items-center justify-center bg-white" aria-hidden="true">
-    <div data-pl-inner class="flex flex-col items-center gap-6">
-      <div class="relative flex h-36 w-36 items-center justify-center">
+    <div data-pl-inner class="flex flex-col items-center">
+      <div class="relative flex h-44 w-44 items-center justify-center">
         <svg class="absolute inset-0 -rotate-90" viewBox="0 0 144 144" fill="none">
           <circle cx="72" cy="72" r="68" stroke="#57bb6f" stroke-width="2" />
         </svg>
-        <img data-pl-mark src="/images/logo-mark-teal.png" alt="" width="202" height="200" class="h-20 w-auto">
-      </div>
-      <div class="overflow-hidden">
-        <img data-pl-word src="/images/logo-word-teal.png" alt="" width="451" height="140" class="h-12 w-auto">
+        <div class="overflow-hidden">
+          <img data-pl-mark src="/images/logo-stack-teal.png" alt="" width="335" height="260" class="h-24 w-auto">
+        </div>
       </div>
     </div>
     <span class="absolute inset-x-0 bottom-0 h-24 translate-y-full rounded-b-[50%] bg-white" />

@@ -1,13 +1,39 @@
 # Sakina Health Center — backend (planned)
 
-Laravel, to be built after the front-end design is approved. PHP/Composer are not installed on this machine yet.
+Laravel API, to be built after the front-end design is approved. The Nuxt front end (`../frontend`) already posts to it once
+`NUXT_PUBLIC_API_BASE` is set (e.g. `https://api.sakinahealthcenter.com/api`); until then the forms run in demo mode.
 
-The Nuxt front end (`../frontend`) currently hands form data to WhatsApp. When the API is ready, swap `window.open(whatsappLink(...))` in `BookingForm.vue` and `ConsultForm.vue` for these calls:
+## Endpoints the front end calls
 
-| Method | Endpoint | Body |
+### `POST /appointments`
+Appointment **request** (not yet confirmed). JSON body:
+
+| field | type | notes |
 |---|---|---|
-| POST | `/api/appointments` | child, guardian, mobile, age, weight, dob, branch, method, date, note |
-| POST | `/api/consultations` | name, mobile, age, time, question, kind (`consult` \| `contact`) |
-| GET | `/api/branches`, `/api/doctors`, `/api/posts`, `/api/reviews`, `/api/videos` | CMS content (replaces `app/data/site.ts`) |
+| `branch` | `mirpur` \| `shonir-akhra` \| `banasree` | required |
+| `doctor` | doctor slug or `any` | |
+| `method` | `alisklamp` \| `zsr` \| `stapler` \| `null` | `null` = doctor will advise |
+| `date` | `YYYY-MM-DD` | within the next 14 days |
+| `time` | `HH:MM` | 11:00–18:30, 30-minute slots |
+| `child_name`, `guardian_name` | string | required |
+| `mobile` | string | Bangladeshi mobile, digits only (`01XXXXXXXXX`) |
+| `age`, `weight`, `note` | string | `age` required |
+| `locale` | `bn` \| `en` | language of the visitor |
+| `source` | `website` | |
 
-Later phases from the requirements PDF (CRM, appointments calendar, patient records, day 3/7/10 follow-ups, WhatsApp/SMS, inventory, accounts) are out of scope for this front end.
+Response: `{ "reference": "SKN-261219-AB12" }` (the front end shows it to the visitor).
+Status flow for the CRM: `requested → called → confirmed` (send SMS/WhatsApp on `confirmed`) `→ completed`, with day-3/7/10 follow-up tasks.
+
+### `POST /consultations`
+`{ kind: "consult" | "contact", name, mobile, child_age, call_time: "morning" | "afternoon" | "evening" | "", message, locale, source }`
+→ `{ "reference": "SKC-…" }`.
+
+### Content (CMS, later)
+`GET /branches`, `/doctors`, `/posts`, `/faqs`, `/videos` to replace the files in `frontend/app/data/`.
+
+## Must-haves server-side
+Validation mirroring the front end, rate limiting per IP and per mobile number, honeypot field `website` must be empty,
+CORS for the site’s domain, HTTPS, audit log. CMS needs draft saving, version history and publishing control (client brief).
+
+Later phases from the requirements PDF (CRM, appointment calendar, patient records, follow-ups, WhatsApp/SMS, inventory,
+accounts) are separate from this website.

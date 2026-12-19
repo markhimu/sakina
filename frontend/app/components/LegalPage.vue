@@ -1,15 +1,18 @@
 <script setup lang="ts">
-defineProps<{ title: string; updated: string; sections: { h: string; p: string }[] }>()
+import type { L } from '~/composables/useLang'
+
+defineProps<{ title: string; updated: string; sections: { h: L; p: L }[] }>()
+const t = useT()
 </script>
 
 <template>
   <div>
-    <PageHero :crumb="title" :title="title" :lead="updated" />
-    <section class="py-20 lg:py-24">
+    <PageHero :crumbs="[{ label: title }]" :title="title" :lead="updated" />
+    <section class="py-16 lg:py-20">
       <div class="wrap max-w-3xl space-y-10">
         <div v-for="(s, i) in sections" :key="i" v-reveal>
-          <h2 class="text-[26px]">{{ s.h }}</h2>
-          <p class="mt-3 text-[17.5px] leading-[1.9]">{{ s.p }}</p>
+          <h2 class="text-[24px]">{{ t(s.h) }}</h2>
+          <p class="mt-3 text-[17px] leading-[1.9]">{{ t(s.p) }}</p>
         </div>
       </div>
     </section>

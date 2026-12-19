@@ -1,17 +1,14 @@
 <script setup lang="ts">
-// The client's own logo, cut into its cross-and-leaf mark and the SAKINA wordmark so it can sit in one row.
-withDefaults(defineProps<{ light?: boolean; compact?: boolean }>(), { light: false, compact: false })
+// The client's main logo is the stacked version (cross-and-leaf mark above the SAKINA wordmark).
+withDefaults(defineProps<{ light?: boolean; size?: 'sm' | 'md' | 'lg' }>(), { light: false, size: 'md' })
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2.5" aria-label="Sakina Health Center">
-    <img
-      :src="`/images/logo-mark-${light ? 'white' : 'teal'}.png`" alt="" width="202" height="200"
-      :class="compact ? 'h-9 w-auto' : 'h-11 w-auto sm:h-12'"
-    >
-    <img
-      :src="`/images/logo-word-${light ? 'white' : 'teal'}.png`" alt="Sakina Health Center" width="451" height="140"
-      :class="compact ? 'h-8 w-auto' : 'h-10 w-auto sm:h-11'"
-    >
-  </span>
+  <img
+    :src="`/images/logo-stack-${light ? 'white' : 'teal'}.png`"
+    alt="Sakina Health Center"
+    width="335" height="260"
+    class="w-auto transition-[height] duration-500"
+    :class="size === 'sm' ? 'h-11' : size === 'lg' ? 'h-20' : 'h-14'"
+  >
 </template>
