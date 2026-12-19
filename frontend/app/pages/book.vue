@@ -9,7 +9,7 @@ useHead({ title: () => t('অ্যাপয়েন্টমেন্ট ন�
 
 <template>
   <div class="relative overflow-hidden">
-    <div class="absolute inset-x-0 top-0 h-[420px] pattern-stars-teal" />
+    <div class="absolute inset-x-0 top-0 h-[420px] brand-mark-light" />
     <div class="wrap relative grid gap-10 py-10 lg:grid-cols-[1.3fr_.7fr] lg:py-14">
       <div>
         <nav class="flex items-center gap-2 text-[14px] text-slate" :aria-label="t('ব্রেডক্রাম্ব', 'Breadcrumb')">

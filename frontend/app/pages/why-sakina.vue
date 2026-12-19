@@ -86,7 +86,7 @@ const rows = computed(() => [
 
     <!-- humanitarian -->
     <section class="section relative overflow-hidden bg-teal text-white">
-      <div class="absolute inset-0 pattern-stars" />
+      <div class="absolute inset-0 brand-mark" />
       <div class="wrap relative grid gap-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <h2 v-split class="h-section text-white">{{ t(humanitarian.title) }}</h2>

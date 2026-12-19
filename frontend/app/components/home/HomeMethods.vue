@@ -28,7 +28,7 @@ onBeforeUnmount(() => mm?.revert())
 
 <template>
   <section ref="section" class="relative overflow-hidden bg-teal text-white">
-    <div class="absolute inset-0 pattern-stars" />
+    <div class="absolute inset-0 brand-mark" />
     <div ref="track" class="relative flex flex-col gap-12 py-20 lg:h-svh lg:w-max lg:flex-row lg:items-center lg:gap-0 lg:py-0">
       <div class="wrap lg:w-[42vw] lg:max-w-none lg:shrink-0 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14">
         <h2 v-split class="h-section text-white">{{ t(methodsIntro.title) }}</h2>

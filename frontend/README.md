@@ -41,7 +41,7 @@ client: hidden honeypot field, minimum fill time, 3 requests per 10 minutes per 
 
 ## CONFIRM with the client
 
-1. **Li Ador Noirrit web-font permission**: Lipighor’s licence allows web use only with permission by email (admin@lipighor.com); the required footer credit “Web font: lipighor.com” is in place.
+1. **Li Ador Noirrit web-font permission**: Lipighor’s licence allows web use only with permission by email (admin@lipighor.com). The footer credit “Web font: lipighor.com” was removed at the client’s request (2026-12-19). Lipighor’s licence (clause 6) requires that backlink for web-font use, so when emailing for permission ask them to waive it, or add the credit back.
 2. **Doctors**: degrees, institutions, experience and day-by-day branch schedules (profiles show “being updated”); Arafat’s full name and photo.
 3. **Branches outside Dhaka**: the brief asks to include them, but none were listed.
 4. **Real reviews**: no review text was supplied, so sample reviews were removed; the page shows real video testimonials and links to Google/Facebook. Supply the Google Business Profile review link and any approved quotes.

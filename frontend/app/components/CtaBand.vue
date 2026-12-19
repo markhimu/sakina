@@ -9,7 +9,7 @@ const n = useNum()
 <template>
   <section class="section">
     <div class="wrap">
-      <div class="relative overflow-hidden rounded-[36px] bg-teal pattern-stars px-6 py-12 text-white sm:px-12 lg:px-16 lg:py-14">
+      <div class="relative overflow-hidden rounded-[36px] bg-teal brand-mark px-6 py-12 text-white sm:px-12 lg:px-16 lg:py-14">
         <Ribbon variant="hero" class="pointer-events-none absolute inset-0 h-full w-full opacity-50" light />
         <div class="relative grid items-center gap-10 lg:grid-cols-[1.35fr_.65fr]">
           <div>

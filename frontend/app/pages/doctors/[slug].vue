@@ -22,11 +22,11 @@ const rows = computed(() => [
 <template>
   <div>
     <section class="relative overflow-hidden border-b border-line">
-      <div class="absolute inset-0 pattern-stars-teal" />
+      <div class="absolute inset-0 brand-mark-light" />
       <div class="wrap relative grid items-center gap-12 py-12 lg:grid-cols-[.75fr_1.25fr] lg:py-16">
         <div v-reveal="'clip'" class="arch mx-auto aspect-[4/5] w-full max-w-[380px] bg-teal shadow-[0_50px_90px_-40px_rgba(1,61,47,.55)]">
           <Pic v-if="d.image" :name="d.image" :alt="t(d.name)" sizes="380px" eager position="center 20%" />
-          <div v-else class="flex h-full w-full items-center justify-center pattern-stars"><img src="/images/logo-stack-white.png" alt="" width="335" height="260" class="h-24 w-auto opacity-90"></div>
+          <div v-else class="flex h-full w-full items-center justify-center"><img src="/images/logo-stack-white.png" alt="" width="335" height="260" class="h-24 w-auto opacity-90"></div>
         </div>
         <div>
           <nav class="flex flex-wrap items-center gap-2 text-[14px] text-slate" :aria-label="t('ব্রেডক্রাম্ব', 'Breadcrumb')">

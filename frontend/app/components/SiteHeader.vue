@@ -147,7 +147,7 @@ const isActive = (to: string) => {
   </header>
 
   <!-- mobile menu -->
-  <div id="mobile-menu" ref="panel" class="fixed inset-0 z-[60] hidden flex-col overflow-y-auto bg-teal pattern-stars text-white" :aria-hidden="!open">
+  <div id="mobile-menu" ref="panel" class="fixed inset-0 z-[60] hidden flex-col overflow-y-auto bg-teal brand-mark text-white" :aria-hidden="!open">
     <div class="wrap flex min-h-full flex-col pb-10 pt-28">
       <nav class="flex flex-col" :aria-label="t('মোবাইল মেনু', 'Mobile')">
         <template v-for="item in nav" :key="item.to">

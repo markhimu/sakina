@@ -39,7 +39,7 @@ useHead({ title: () => t('আমাদের সম্পর্কে', 'About U
 
     <!-- mission & vision -->
     <section class="section relative overflow-hidden bg-teal text-white">
-      <div class="absolute inset-0 pattern-stars" />
+      <div class="absolute inset-0 brand-mark" />
       <div class="wrap relative grid gap-6 lg:grid-cols-2">
         <div v-reveal class="rounded-[32px] bg-white/10 p-8 ring-1 ring-white/20 sm:p-11">
           <AppIcon name="heart" :size="36" class="text-lime" />

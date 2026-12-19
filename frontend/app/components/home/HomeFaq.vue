@@ -15,7 +15,7 @@ const homeFaqs = faqs.filter((f) => f.tags.includes('home'))
         <NuxtLinkLocale to="/faq" class="link-arrow mt-6">{{ t('সব প্রশ্ন দেখুন', 'See all questions') }} <AppIcon name="arrow" :size="17" /></NuxtLinkLocale>
       </div>
       <aside class="space-y-5 lg:sticky lg:top-32 lg:self-start">
-        <div v-reveal class="rounded-3xl bg-teal p-8 text-white pattern-stars">
+        <div v-reveal class="rounded-3xl bg-teal p-8 text-white">
           <h3 class="text-[24px] text-white">{{ t('অ্যাপয়েন্টমেন্ট নিন', 'Book an appointment') }}</h3>
           <p class="mt-2 text-[15.5px] text-white/85">{{ t('শাখা, ডাক্তার, তারিখ ও সময় বেছে নিয়ে অনলাইনে রিকোয়েস্ট পাঠান। আমাদের টিম কল করে কনফার্ম করবে।', 'Choose a branch, doctor, date and time and send your request online. Our team will call to confirm.') }}</p>
           <NuxtLinkLocale to="/book" class="btn-white mt-6 w-full"><AppIcon name="calendar" :size="18" /> {{ t('অ্যাপয়েন্টমেন্ট নিন', 'Book Appointment') }}</NuxtLinkLocale>

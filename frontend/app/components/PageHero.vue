@@ -13,7 +13,7 @@ const t = useT()
 
 <template>
   <section class="relative overflow-hidden border-b border-line bg-white">
-    <div class="absolute inset-0 pattern-stars-teal" />
+    <div class="absolute inset-0 brand-mark-light" />
     <Ribbon variant="hero" class="pointer-events-none absolute inset-0 h-full w-full opacity-70" :delay="0.3" />
     <div class="wrap relative grid items-center gap-10 py-12 lg:py-16" :class="image ? 'lg:grid-cols-[1.2fr_.8fr]' : ''">
       <div>

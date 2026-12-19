@@ -54,7 +54,7 @@ const transition = { name: 'wipe', mode: 'out-in' as const, css: false, onLeave,
     <FloatingActions />
     <div ref="wipe" class="pointer-events-none fixed inset-0 z-[90] hidden" aria-hidden="true">
       <div class="absolute inset-x-0 -top-[12vh] h-[12vh] rounded-t-[50%] bg-teal" />
-      <div class="absolute inset-0 flex items-center justify-center bg-teal pattern-stars">
+      <div class="absolute inset-0 flex items-center justify-center bg-teal">
         <img src="/images/logo-stack-white.png" alt="" width="335" height="260" class="h-20 w-auto opacity-95">
       </div>
       <div class="absolute inset-x-0 -bottom-[12vh] h-[12vh] rounded-b-[50%] bg-teal" />

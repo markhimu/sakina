@@ -27,7 +27,7 @@ const services = [
 <template>
   <!-- Footer colour: Deep Teal #038161, as the client specified -->
   <footer class="relative overflow-hidden bg-teal text-white/85">
-    <div class="absolute inset-0 pattern-stars" />
+    <div class="absolute inset-0 brand-mark" />
 
     <div class="relative border-b border-white/15">
       <div class="wrap grid items-center gap-8 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-16">
@@ -100,8 +100,6 @@ const services = [
         <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
           <NuxtLinkLocale to="/privacy" class="hover:text-white">{{ t('গোপনীয়তা নীতি', 'Privacy Policy') }}</NuxtLinkLocale>
           <NuxtLinkLocale to="/terms" class="hover:text-white">{{ t('শর্তাবলি', 'Terms & Conditions') }}</NuxtLinkLocale>
-          <!-- required by the Li Ador Noirrit licence -->
-          <a href="https://lipighor.com" target="_blank" rel="noopener" class="text-white/60 hover:text-white">{{ t('ওয়েবফন্ট', 'Web font') }}: lipighor.com</a>
         </div>
       </div>
     </div>

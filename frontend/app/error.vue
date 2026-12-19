@@ -20,7 +20,7 @@ const links = computed(() => [
   <div>
     <SiteHeader />
     <main class="relative flex min-h-svh items-center overflow-hidden pt-[124px]">
-      <div class="absolute inset-0 pattern-stars-teal" />
+      <div class="absolute inset-0 brand-mark-light" />
       <Ribbon variant="hero" class="pointer-events-none absolute inset-0 h-full w-full" />
       <div class="wrap relative grid items-center gap-12 py-16 lg:grid-cols-2">
         <div>
